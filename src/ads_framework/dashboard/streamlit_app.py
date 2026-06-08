@@ -19,6 +19,23 @@ def _settings() -> Settings:
     return Settings(_env_file=None, data_source="mock", warehouse_backend="duckdb")
 
 
+@st.cache_resource(show_spinner="Preparando dados de demonstração (uma vez)...")
+def ensure_demo_data() -> bool:
+    """Garante que os marts existam. No deploy, o DuckDB não vem no repo —
+    então, se faltar, geramos os dados e rodamos o dbt na primeira execução.
+    Roda apenas uma vez por container (cache_resource)."""
+    from ads_framework.pipelines import demo
+
+    s = demo.demo_settings()
+    try:
+        loader.query("select 1 from fct_campaign_daily limit 1", settings=s)
+        return True
+    except Exception:
+        demo.seed_data(s)
+        demo.run_dbt(s)
+        return True
+
+
 @st.cache_data(show_spinner=False)
 def load_facts() -> pd.DataFrame:
     df = loader.read_table("fct_campaign_daily", settings=_settings())
@@ -57,6 +74,8 @@ def main() -> None:
     st.set_page_config(page_title="Ads Measurement Framework", layout="wide")
     st.title("📊 Framework de Mensuração — Google + Meta Ads")
     st.caption("Demo com dados sintéticos · pipeline EL → DuckDB → dbt → dashboard")
+
+    ensure_demo_data()
 
     try:
         facts = load_facts()

@@ -57,12 +57,14 @@ tests/                   # pytest (sem rede; DuckDB local)
 ## Produção (dados reais)
 
 ```bash
-pip install -e ".[dev,dbt]"
+pip install -e ".[live,dbt]"
 cp .env.example .env          # preencha credenciais; DATA_SOURCE=live, WAREHOUSE_BACKEND=bigquery
 ads-ingest                    # coleta → BigQuery
 cd dbt && dbt build           # modelagem + KPIs
 uvicorn ads_framework.tracking.app:app --reload   # API de tracking
 ```
+
+Para publicar o dashboard, veja **[docs/deploy.md](docs/deploy.md)**.
 
 Veja **[docs/setup.md](docs/setup.md)** para obter as credenciais,
 **[docs/architecture.md](docs/architecture.md)** para a arquitetura,

@@ -1,0 +1,12 @@
+[server]
+headless = true
+# A porta é definida pelo host (Streamlit Cloud/Render/Cloud Run). Localmente, 8501.
+port = 8501
+address = "0.0.0.0"
+
+[theme]
+base = "light"
+primaryColor = "#4285F4"
+
+[browser]
+gatherUsageStats = false

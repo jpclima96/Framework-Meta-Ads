@@ -4,7 +4,8 @@
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev,dbt]"
+pip install -e ".[live,dbt,dev]"   # produção (APIs reais + BigQuery)
+# Para o modo demo offline, use:  pip install -e ".[demo,dev]"
 cp .env.example .env   # preencha as credenciais (ver abaixo)
 ```
 

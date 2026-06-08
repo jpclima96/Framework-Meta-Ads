@@ -1,0 +1,4 @@
+# Dependências para o deploy do dashboard (ex.: Streamlit Community Cloud).
+# Instala o pacote em modo editável com o extra `demo` (DuckDB + dbt + Streamlit).
+# Produção com dados reais usa: pip install -e ".[live,dbt]"
+-e .[demo]
