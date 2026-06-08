@@ -1,0 +1,20 @@
+# Profile versionado para o MODO DEMO (DuckDB) — não contém segredos.
+# O demo roda com DBT_PROFILES_DIR=dbt e target "demo".
+# Para produção (BigQuery), use o target "prod" preenchendo as variáveis de
+# ambiente (GCP_PROJECT_ID, BQ_DATASET) ou edite dbt/profiles.example.yml.
+ads_framework:
+  target: "{{ env_var('DBT_TARGET', 'demo') }}"
+  outputs:
+    demo:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'data/ads_framework.duckdb') }}"
+      schema: main
+      threads: 4
+    prod:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID', '') }}"
+      dataset: "{{ env_var('BQ_DATASET', 'ads_framework') }}"
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 4
+      timeout_seconds: 300

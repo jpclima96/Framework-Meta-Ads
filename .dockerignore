@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+dbt/target
+dbt/logs
+data/*.duckdb
+data/*.duckdb.wal
+docs/img

@@ -1,8 +1,13 @@
-# Copie para ~/.dbt/profiles.yml (ou defina DBT_PROFILES_DIR) e ajuste.
-# Não commite o profiles.yml real — ele está no .gitignore.
+# Exemplo para PRODUÇÃO (BigQuery). Copie para ~/.dbt/profiles.yml e ajuste.
+# Para o MODO DEMO (DuckDB) já existe um dbt/profiles.yml versionado, sem segredos.
 ads_framework:
   target: dev
   outputs:
+    demo:                    # modo demo local (sem nuvem)
+      type: duckdb
+      path: ../data/ads_framework.duckdb
+      schema: main
+      threads: 4
     dev:
       type: bigquery
       method: oauth        # usa gcloud auth; alternativa: service-account

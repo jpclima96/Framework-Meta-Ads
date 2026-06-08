@@ -15,7 +15,7 @@ import logging
 from fastapi import FastAPI, Request
 
 from ads_framework.config import get_settings
-from ads_framework.tracking import google_conv, meta_capi
+from ads_framework.tracking import event_log, google_conv, meta_capi
 from ads_framework.tracking.schemas import ConversionEvent, DispatchResult
 
 logger = logging.getLogger(__name__)
@@ -43,6 +43,16 @@ def collect_event(event: ConversionEvent, request: Request) -> DispatchResult:
         event.user_data.user_agent = request.headers.get("user-agent")
 
     result = DispatchResult()
+
+    # Modo demo: não chama Meta/GA4, apenas valida e registra o evento localmente.
+    if settings.tracking_dry_run:
+        event_log.log_event(event, status="dry_run", settings=settings)
+        simulated = {"dry_run": True, "event_id": event.event_id, "logged": True}
+        if event.send_to_meta:
+            result.meta = simulated
+        if event.send_to_ga4:
+            result.ga4 = simulated
+        return result
 
     if event.send_to_meta:
         try:

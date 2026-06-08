@@ -24,3 +24,13 @@ models:
               values: ["meta"]
       - name: campaign_id
         tests: [not_null]
+
+  - name: stg_server_events
+    description: "Eventos de conversão server-side normalizados (auditoria)."
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+      - name: event_date
+        tests: [not_null]

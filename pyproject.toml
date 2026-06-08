@@ -7,11 +7,11 @@ requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "João Lima" }]
 
+# Dependências base — enxutas; servem ao modo demo e ao core. As libs pesadas
+# de produção (Google Ads / Meta / BigQuery) ficam no extra `live`.
 dependencies = [
-    "google-ads>=25.0.0",
-    "facebook-business>=20.0.0",
-    "google-cloud-bigquery>=3.20.0",
     "pandas>=2.2.0",
+    "numpy>=1.26.0",
     "pyarrow>=15.0.0",
     "pydantic>=2.6.0",
     "pydantic-settings>=2.2.0",
@@ -27,13 +27,27 @@ dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
 ]
+# APIs reais (produção): coleta Google/Meta + BigQuery.
+live = [
+    "google-ads>=25.0.0",
+    "facebook-business>=20.0.0",
+    "google-cloud-bigquery>=3.20.0",
+]
 dbt = [
     "dbt-core>=1.7.0",
     "dbt-bigquery>=1.7.0",
 ]
+demo = [
+    "duckdb>=0.10.0",
+    "dbt-duckdb>=1.7.0",
+    "streamlit>=1.33.0",
+    "plotly>=5.20.0",
+    "matplotlib>=3.8.0",
+]
 
 [project.scripts]
 ads-ingest = "ads_framework.pipelines.daily_ingest:main"
+ads-demo = "ads_framework.pipelines.demo:main"
 
 [build-system]
 requires = ["hatchling"]
