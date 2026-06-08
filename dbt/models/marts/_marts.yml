@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: fct_campaign_daily
+    description: "Métricas e KPIs por canal/campanha/dia. Fonte do dashboard."
+    columns:
+      - name: event_date
+        tests: [not_null]
+      - name: channel
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["google", "meta"]
+      - name: spend
+        tests: [not_null]
+      - name: roas
+        description: "conversion_value / spend"
+
+  - name: dim_campaign
+    description: "Uma linha por campanha, com janela de atividade e gasto total."
+    columns:
+      - name: campaign_id
+        tests:
+          - not_null
+          - unique

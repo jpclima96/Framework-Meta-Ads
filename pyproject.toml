@@ -1,0 +1,56 @@
+[project]
+name = "ads-framework"
+version = "0.1.0"
+description = "Framework de mensuração end-to-end para Google Ads e Meta Ads"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "João Lima" }]
+
+dependencies = [
+    "google-ads>=25.0.0",
+    "facebook-business>=20.0.0",
+    "google-cloud-bigquery>=3.20.0",
+    "pandas>=2.2.0",
+    "pyarrow>=15.0.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.29.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.4.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+dbt = [
+    "dbt-core>=1.7.0",
+    "dbt-bigquery>=1.7.0",
+]
+
+[project.scripts]
+ads-ingest = "ads_framework.pipelines.daily_ingest:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ads_framework"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
