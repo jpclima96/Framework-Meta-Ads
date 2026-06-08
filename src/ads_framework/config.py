@@ -50,6 +50,21 @@ class Settings(BaseSettings):
     ga4_measurement_id: str = ""
     ga4_api_secret: str = ""
 
+    # --- Modo de execução (demo vs produção) ---
+    # data_source: de onde vêm os insights ("live" = APIs reais; "mock" = sintético).
+    data_source: str = "live"
+    # warehouse_backend: onde os dados são persistidos ("bigquery" ou "duckdb").
+    warehouse_backend: str = "bigquery"
+    # Caminho do arquivo DuckDB local (usado no modo demo).
+    duckdb_path: str = "data/ads_framework.duckdb"
+    # Quando True, o tracking não chama Meta/GA4: valida e loga localmente.
+    tracking_dry_run: bool = False
+
+    # --- Parâmetros do gerador de dados sintéticos (modo demo) ---
+    mock_seed: int = 42
+    mock_months: int = Field(default=12, ge=1, le=36)
+    mock_currency: str = "BRL"
+
     # --- Geral ---
     ingest_lookback_days: int = Field(default=7, ge=1, le=90)
     log_level: str = "INFO"

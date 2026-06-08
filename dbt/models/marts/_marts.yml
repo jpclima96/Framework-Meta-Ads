@@ -23,3 +23,13 @@ models:
         tests:
           - not_null
           - unique
+
+  - name: fct_conversion_reconciliation
+    description: "Conversões server-side vs reportadas pela plataforma, por dia/canal."
+    columns:
+      - name: event_date
+        tests: [not_null]
+      - name: channel
+        tests:
+          - accepted_values:
+              values: ["google", "meta", "unknown"]

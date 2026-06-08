@@ -18,7 +18,8 @@ from datetime import date, timedelta
 
 from ads_framework.config import Settings, get_settings
 from ads_framework.connectors import google_ads, meta_ads
-from ads_framework.warehouse.bigquery_loader import load_dataframe
+from ads_framework.mock import generator as mock_generator
+from ads_framework.warehouse.loader import load_dataframe
 
 logger = logging.getLogger(__name__)
 
@@ -30,13 +31,21 @@ def _default_window(settings: Settings) -> tuple[date, date]:
     return start, end
 
 
+def _fetch(channel: str, start: date, end: date, settings: Settings):
+    """Escolhe a fonte (sintética ou API real) conforme settings.data_source."""
+    if settings.data_source.lower() == "mock":
+        return mock_generator.fetch_insights(start, end, settings=settings, channel=channel)
+    connector = google_ads if channel == "google" else meta_ads
+    return connector.fetch_insights(start, end, settings=settings)
+
+
 def run_google(start: date, end: date, settings: Settings) -> int:
-    df = google_ads.fetch_insights(start, end, settings=settings)
+    df = _fetch("google", start, end, settings)
     return load_dataframe(df, "raw_google_ads", start, end, settings=settings)
 
 
 def run_meta(start: date, end: date, settings: Settings) -> int:
-    df = meta_ads.fetch_insights(start, end, settings=settings)
+    df = _fetch("meta", start, end, settings)
     return load_dataframe(df, "raw_meta_ads", start, end, settings=settings)
 
 

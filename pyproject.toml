@@ -31,9 +31,17 @@ dbt = [
     "dbt-core>=1.7.0",
     "dbt-bigquery>=1.7.0",
 ]
+demo = [
+    "duckdb>=0.10.0",
+    "dbt-duckdb>=1.7.0",
+    "streamlit>=1.33.0",
+    "plotly>=5.20.0",
+    "matplotlib>=3.8.0",
+]
 
 [project.scripts]
 ads-ingest = "ads_framework.pipelines.daily_ingest:main"
+ads-demo = "ads_framework.pipelines.demo:main"
 
 [build-system]
 requires = ["hatchling"]

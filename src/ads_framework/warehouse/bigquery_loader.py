@@ -103,3 +103,29 @@ def load_dataframe(
 
     logger.info("Carregadas %d linhas em %s", len(df), table_id)
     return len(df)
+
+
+def append_dataframe(
+    df: pd.DataFrame,
+    table: str,
+    settings: Settings | None = None,
+    client=None,
+) -> int:
+    """Insere `df` em `table` sem apagar (append). Cria a tabela se necessário."""
+    settings = settings or get_settings()
+    if df.empty:
+        return 0
+
+    from google.cloud import bigquery
+
+    client = client or _build_client(settings)
+    _ensure_dataset(client, settings)
+    table_id = f"{client.project}.{settings.bq_dataset}.{table}"
+
+    load_config = bigquery.LoadJobConfig(
+        write_disposition=bigquery.WriteDisposition.WRITE_APPEND,
+        autodetect=True,
+    )
+    client.load_table_from_dataframe(df, table_id, job_config=load_config).result()
+    logger.info("Append de %d linhas em %s", len(df), table_id)
+    return len(df)

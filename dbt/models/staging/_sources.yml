@@ -3,8 +3,11 @@ version: 2
 sources:
   - name: raw
     description: "Tabelas cruas carregadas pelo pipeline de ingestão (Python)."
-    database: "{{ env_var('GCP_PROJECT_ID', target.project) }}"
-    schema: "{{ env_var('BQ_DATASET', 'ads_framework') }}"
+    # Portável entre backends: por padrão usa o database/schema do target.
+    # No BigQuery, target.database = projeto e target.schema = dataset.
+    # No DuckDB (demo), target.database = catálogo do arquivo e schema = main.
+    database: "{{ env_var('DBT_DATABASE', target.database) }}"
+    schema: "{{ env_var('DBT_SCHEMA', target.schema) }}"
     tables:
       - name: raw_google_ads
         description: "Métricas diárias por anúncio vindas do Google Ads."

@@ -23,10 +23,10 @@ aggregated as (
 select
     *,
     -- KPIs canônicos (definições em docs/measurement-methodology.md).
-    -- Protegidos contra divisão por zero com nullif().
-    safe_divide(spend, nullif(clicks, 0))            as cpc,
-    safe_divide(clicks, nullif(impressions, 0))      as ctr,
-    safe_divide(spend, nullif(impressions, 0)) * 1000 as cpm,
-    safe_divide(spend, nullif(conversions, 0))       as cpa,
-    safe_divide(conversion_value, nullif(spend, 0))  as roas
+    -- safe_divide é uma macro portável (BigQuery e DuckDB) — ver macros/.
+    {{ safe_divide('spend', 'clicks') }}            as cpc,
+    {{ safe_divide('clicks', 'impressions') }}      as ctr,
+    {{ safe_divide('spend', 'impressions') }} * 1000 as cpm,
+    {{ safe_divide('spend', 'conversions') }}       as cpa,
+    {{ safe_divide('conversion_value', 'spend') }}  as roas
 from aggregated

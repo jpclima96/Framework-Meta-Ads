@@ -15,7 +15,7 @@ select
     ad_name,
     cast(impressions as int64)    as impressions,
     cast(clicks as int64)         as clicks,
-    cast(spend as float64)        as spend,
-    cast(conversions as float64)  as conversions,
-    cast(conversion_value as float64) as conversion_value
+    cast(spend as {{ dbt.type_float() }})        as spend,
+    cast(conversions as {{ dbt.type_float() }})  as conversions,
+    cast(conversion_value as {{ dbt.type_float() }}) as conversion_value
 from source
