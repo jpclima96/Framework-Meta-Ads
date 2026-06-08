@@ -21,10 +21,12 @@ def _settings() -> Settings:
 
 @st.cache_resource(show_spinner="Preparando dados de demonstração (uma vez)...")
 def ensure_demo_data() -> bool:
-    """Garante que os marts existam. No deploy, o DuckDB não vem no repo —
-    então, se faltar, geramos os dados e rodamos o dbt na primeira execução.
+    """Garante que os marts existam. No deploy o DuckDB não vem no repo — então,
+    se faltarem, geramos os dados sintéticos e construímos os marts direto no
+    DuckDB (sem invocar o `dbt` por subprocesso, que é frágil em alguns hosts).
     Roda apenas uma vez por container (cache_resource)."""
     from ads_framework.pipelines import demo
+    from ads_framework.warehouse import demo_marts
 
     s = demo.demo_settings()
     try:
@@ -32,7 +34,7 @@ def ensure_demo_data() -> bool:
         return True
     except Exception:
         demo.seed_data(s)
-        demo.run_dbt(s)
+        demo_marts.build_marts(s)
         return True
 
 

@@ -11,7 +11,8 @@ COPY . .
 RUN pip install --no-cache-dir -e ".[demo]"
 
 # Pré-gera os dados sintéticos + marts na build (cold start rápido).
-RUN ads-demo
+# Usa o builder em processo (mesma SQL do dbt), sem invocar o executável dbt.
+RUN python -c "from ads_framework.pipelines import demo; from ads_framework.warehouse import demo_marts; s=demo.demo_settings(); demo.seed_data(s); demo_marts.build_marts(s)"
 
 EXPOSE 8501
 

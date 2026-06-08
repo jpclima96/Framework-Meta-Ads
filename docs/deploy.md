@@ -2,9 +2,14 @@
 
 O dashboard Streamlit roda no **modo demo** (dados sintéticos). Como o arquivo
 DuckDB é gerado em runtime e não vai para o git, o app é **auto-suficiente**:
-no primeiro acesso, se os marts não existirem, ele gera os dados e roda o `dbt`
-automaticamente (`ensure_demo_data()` em `dashboard/streamlit_app.py`, executado
-uma vez por container).
+no primeiro acesso, se os marts não existirem, ele gera os dados e **constrói os
+marts direto no DuckDB** (`ensure_demo_data()` em `dashboard/streamlit_app.py`,
+executado uma vez por container).
+
+> Em runtime o app **não invoca o executável `dbt`** (subprocesso é frágil em
+> alguns hosts, ex.: versão de Python na nuvem). Ele usa um builder em processo
+> (`warehouse/demo_marts.py`) com a **mesma SQL** dos modelos dbt — que seguem
+> sendo a fonte canônica para `ads-demo` e o CI.
 
 O entrypoint de deploy é o **`streamlit_app.py` na raiz** do repositório.
 
@@ -87,7 +92,6 @@ Se ainda assim quiser o Streamlit sobre BigQuery:
 
 - **`ModuleNotFoundError: ads_framework`** → o host não instalou o pacote. Garanta
   o `requirements.txt` com `-e .[demo]` e Python 3.11.
-- **App em branco / erro de tabela** → o seed falhou; veja os logs. O `dbt`
-  precisa do `dbt/profiles.yml` (versionado) e do diretório `dbt/` (presente no
-  repo). Rode `ads-demo` localmente para reproduzir.
+- **App em branco / erro de tabela** → o seed falhou; veja os logs. Reproduza
+  localmente com `streamlit run streamlit_app.py` (após `rm -f data/*.duckdb`).
 - **Cold start lento** → use o Dockerfile (pré-gera os dados na build).
