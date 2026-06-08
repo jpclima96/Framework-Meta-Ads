@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Tabelas cruas carregadas pelo pipeline de ingestão (Python)."
+    database: "{{ env_var('GCP_PROJECT_ID', target.project) }}"
+    schema: "{{ env_var('BQ_DATASET', 'ads_framework') }}"
+    tables:
+      - name: raw_google_ads
+        description: "Métricas diárias por anúncio vindas do Google Ads."
+      - name: raw_meta_ads
+        description: "Métricas diárias por anúncio vindas do Meta Ads."
+      - name: raw_server_events
+        description: "Log de eventos enviados via tracking server-side (auditoria)."

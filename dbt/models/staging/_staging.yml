@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_google_ads
+    description: "Google Ads normalizado para o schema comum."
+    columns:
+      - name: event_date
+        tests: [not_null]
+      - name: channel
+        tests:
+          - accepted_values:
+              values: ["google"]
+      - name: campaign_id
+        tests: [not_null]
+
+  - name: stg_meta_ads
+    description: "Meta Ads normalizado para o schema comum."
+    columns:
+      - name: event_date
+        tests: [not_null]
+      - name: channel
+        tests:
+          - accepted_values:
+              values: ["meta"]
+      - name: campaign_id
+        tests: [not_null]

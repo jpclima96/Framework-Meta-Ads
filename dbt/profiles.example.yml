@@ -1,0 +1,21 @@
+# Copie para ~/.dbt/profiles.yml (ou defina DBT_PROFILES_DIR) e ajuste.
+# Não commite o profiles.yml real — ele está no .gitignore.
+ads_framework:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth        # usa gcloud auth; alternativa: service-account
+      project: meu-projeto-gcp
+      dataset: ads_framework
+      location: US
+      threads: 4
+      timeout_seconds: 300
+    prod:
+      type: bigquery
+      method: service-account
+      keyfile: /caminho/para/service-account.json
+      project: meu-projeto-gcp
+      dataset: ads_framework
+      location: US
+      threads: 4
